@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UrbanPulse — Email Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --accent: #ff3c1f;
+    --accent2: #c8ff00;
+    --muted: #6b6b6b;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  body { background: var(--black); color: var(--white); font-family: var(--font-body); min-height: 100vh; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,10,10,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid #1e1e1e; }
+  .nav-top { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; }
+  .nav-logo { font-family: var(--font-display); font-size: 19px; letter-spacing: 3px; color: var(--white); }
+  .nav-logo span { color: var(--accent); }
+  .nav-label { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 2px; display: none; }
+  .nav-tabs-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-top: 1px solid #1a1a1a; }
+  .nav-tabs-wrap::-webkit-scrollbar { display: none; }
+  .nav-tabs { display: flex; list-style: none; min-width: max-content; padding: 0 8px; }
+  .nav-tabs button { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; padding: 10px 13px; cursor: pointer; transition: all .2s; text-transform: uppercase; white-space: nowrap; }
+  .nav-tabs button:hover { color: var(--white); }
+  .nav-tabs button.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  /* ── HERO ── */
+  .hero { padding: 108px 16px 36px; border-bottom: 1px solid #1a1a1a; }
+  .hero-title { font-family: var(--font-display); font-size: clamp(44px, 12vw, 120px); line-height: .92; letter-spacing: -1px; margin-bottom: 18px; }
+  .hero-title em { color: var(--accent); font-style: normal; }
+  .hero-sub { font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .hero-sub strong { color: var(--white); display: block; margin-bottom: 5px; }
+
+  /* ── SHOWCASE ── */
+  .showcase { padding: 32px 16px 80px; }
+  .email-section { display: none; animation: fadeUp .35s ease forwards; }
+  .email-section.visible { display: block; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+  /* metadata */
+  .email-meta { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
+  .email-number { font-family: var(--font-display); font-size: clamp(56px, 14vw, 120px); line-height: 1; color: #1e1e1e; user-select: none; flex-shrink: 0; }
+  .email-info { flex: 1; padding-top: 8px; }
+  .email-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 5px; }
+  .email-name { font-family: var(--font-display); font-size: clamp(26px, 7vw, 52px); letter-spacing: 1px; line-height: 1; margin-bottom: 8px; }
+  .email-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .email-kpi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .kpi { text-align: center; border: 1px solid #222; padding: 9px 14px; flex: 1; min-width: 72px; }
+  .kpi-val { font-family: var(--font-display); font-size: 20px; color: var(--accent2); }
+  .kpi-label { font-family: var(--font-mono); font-size: 8px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+  /* frame */
+  .email-frame-wrap { max-width: 600px; margin: 0 auto; }
+  .email-browser-bar { background: #181818; border: 1px solid #252525; border-bottom: none; padding: 9px 12px; display: flex; align-items: center; gap: 7px; border-radius: 8px 8px 0 0; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
+  .browser-url { flex: 1; background: #111; border-radius: 3px; padding: 3px 9px; font-family: var(--font-mono); font-size: 10px; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* shared inner elements */
+  .e-logo { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: #f5f0e8; letter-spacing: 3px; }
+  .e-logo span { color: #ff3c1f; }
+  .e-header-dark { background: #0a0a0a; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .e-footer { padding: 18px 20px; text-align: center; font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 1px; line-height: 1.9; }
+  .btn-red { display: inline-block; background: #ff3c1f; color: #f5f0e8; font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 3px; padding: 12px 36px; text-decoration: none; cursor: pointer; }
+  .btn-dark { display: inline-block; background: #0a0a0a; color: #f5f0e8; font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 3px; padding: 12px 36px; text-decoration: none; cursor: pointer; }
+
+  /* ══ EMAIL 1 — WELCOME ══ */
+  .e-welcome { background: #f5f0e8; border: 1px solid #252525; border-radius: 0 0 8px 8px; overflow: hidden; }
+  .wel-hero { position: relative; background: linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 60%,#1f0800 100%); padding: 44px 20px; text-align: center; overflow: hidden; }
+  .wel-hero::before { content:'UP'; position:absolute; font-family:'Bebas Neue',sans-serif; font-size:200px; color:rgba(255,255,255,.02); top:-30px; right:-10px; line-height:1; pointer-events:none; }
+  .wel-eyebrow { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; color:#ff3c1f; text-transform:uppercase; margin-bottom:12px; }
+  .wel-headline { font-family:'Bebas Neue',sans-serif; font-size:clamp(42px,11vw,72px); color:#f5f0e8; line-height:.95; margin-bottom:14px; }
+  .wel-sub { font-size:13px; color:rgba(245,240,232,.55); line-height:1.7; max-width:280px; margin:0 auto 20px; }
+  .wel-code-label { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:2px; color:rgba(245,240,232,.4); margin-bottom:7px; display:block; }
+  .wel-code { display:inline-block; background:#c8ff00; color:#0a0a0a; font-family:'Bebas Neue',sans-serif; font-size:clamp(32px,8vw,48px); letter-spacing:2px; padding:3px 20px; margin-bottom:22px; transform:rotate(-1deg); }
+  .wel-body { background:#f5f0e8; padding:28px 20px; text-align:center; }
+  .wel-body p { font-size:12px; color:#777; line-height:1.7; margin-bottom:18px; }
+  .wel-cats { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .wel-cat { background:#0a0a0a; color:#f5f0e8; font-family:'Space Mono',monospace; font-size:8px; letter-spacing:1px; padding:8px 12px; text-transform:uppercase; }
+
+  /* ══ EMAIL 2 — CART ══ */
+  .e-cart { background:#f5f0e8; border:1px solid #252525; border-radius:0 0 8px 8px; overflow:hidden; }
+  .cart-hero { background:#0a0a0a; padding:40px 20px 32px; position:relative; overflow:hidden; }
+  .cart-hero::after { content:''; position:absolute; top:0; right:0; width:120px; height:100%; background:linear-gradient(90deg,transparent,rgba(255,60,31,.07)); }
+  .cart-eyebrow { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:#ff3c1f; margin-bottom:12px; text-transform:uppercase; }
+  .cart-hl { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,10vw,68px); color:#f5f0e8; line-height:.95; margin-bottom:4px; }
+  .cart-hl2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,10vw,68px); color:#c8ff00; line-height:.95; margin-bottom:18px; }
+  .cart-sub { font-size:12px; color:rgba(245,240,232,.45); line-height:1.6; }
+  .cart-product { background:#f5f0e8; padding:20px; }
+  .cart-product-inner { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid #e0dbd2; padding:14px; }
+  .cart-img { width:80px; height:80px; background:linear-gradient(135deg,#1a1a1a,#333); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .cart-img svg { width:32px; height:32px; opacity:.15; }
+  .cart-pname { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:1px; color:#0a0a0a; margin-bottom:3px; }
+  .cart-pmeta { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:1px; color:#888; margin-bottom:8px; text-transform:uppercase; }
+  .cart-pprice { font-family:'Bebas Neue',sans-serif; font-size:26px; color:#0a0a0a; }
+  .cart-urgency { background:#ff3c1f; padding:10px 20px; text-align:center; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:1.5px; color:#f5f0e8; }
+  .cart-cta { background:#0a0a0a; padding:24px 20px; text-align:center; }
+  .cart-cta p { font-size:11px; color:rgba(245,240,232,.35); margin-top:10px; font-family:'Space Mono',monospace; }
+
+  /* ══ EMAIL 3 — FLASH ══ */
+  .e-flash { background:#0a0a0a; border:1px solid #252525; border-radius:0 0 8px 8px; overflow:hidden; }
+  .flash-ticker { background:#ff3c1f; padding:7px 0; overflow:hidden; white-space:nowrap; }
+  .flash-ticker-inner { display:inline-block; animation:ticker 14s linear infinite; font-family:'Bebas Neue',sans-serif; font-size:12px; letter-spacing:4px; color:#f5f0e8; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .flash-header { padding:15px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1a1a1a; }
+  .flash-hero { padding:40px 20px; text-align:center; position:relative; overflow:hidden; }
+  .flash-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(255,60,31,.1) 0%,transparent 70%); }
+  .flash-eyebrow { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; margin-bottom:9px; }
+  .flash-big { font-family:'Bebas Neue',sans-serif; font-size:clamp(64px,17vw,110px); line-height:.85; color:#f5f0e8; letter-spacing:-2px; }
+  .flash-big .red { color:#ff3c1f; } .flash-big .lime { color:#c8ff00; }
+  .flash-pill { display:inline-flex; align-items:center; gap:10px; background:#c8ff00; color:#0a0a0a; padding:6px 18px; margin:16px 0; flex-wrap:wrap; justify-content:center; }
+  .flash-pill-big { font-family:'Bebas Neue',sans-serif; font-size:32px; line-height:1; }
+  .flash-pill-small { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:1px; text-transform:uppercase; line-height:1.4; }
+  .countdown { display:flex; justify-content:center; gap:3px; margin:20px 0; flex-wrap:wrap; }
+  .cd-unit { text-align:center; background:#111; border:1px solid #222; padding:10px 12px; min-width:58px; }
+  .cd-val { font-family:'Bebas Neue',sans-serif; font-size:clamp(32px,8vw,46px); line-height:1; color:#c8ff00; display:block; }
+  .cd-label { font-family:'Space Mono',monospace; font-size:7px; letter-spacing:2px; color:#555; text-transform:uppercase; }
+  .cd-sep { font-family:'Bebas Neue',sans-serif; font-size:clamp(32px,8vw,46px); color:#333; line-height:1; padding-top:10px; }
+  .flash-products { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#1a1a1a; padding:0 20px 28px; }
+  .flash-prod { background:#111; border:1px solid #1e1e1e; padding:14px; text-align:center; }
+  .flash-prod-img { height:88px; background:linear-gradient(135deg,#1a1a1a,#252525); margin-bottom:10px; display:flex; align-items:center; justify-content:center; }
+  .flash-prod-img span { font-family:'Bebas Neue',sans-serif; font-size:9px; letter-spacing:2px; color:#2a2a2a; }
+  .flash-prod-name { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:1px; color:#f5f0e8; margin-bottom:5px; }
+  .flash-prices { display:flex; justify-content:center; gap:5px; align-items:baseline; flex-wrap:wrap; }
+  .p-old { font-family:'Space Mono',monospace; font-size:9px; color:#444; text-decoration:line-through; }
+  .p-new { font-family:'Bebas Neue',sans-serif; font-size:18px; color:#c8ff00; }
+  .flash-cta { padding:0 20px 28px; text-align:center; }
+  .btn-flash { display:inline-block; background:#ff3c1f; color:#f5f0e8; font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:3px; padding:13px 28px; cursor:pointer; width:100%; max-width:380px; }
+
+  /* ══ EMAIL 4 — NEW DROP ══ */
+  .e-drop { background:#f5f0e8; border:1px solid #252525; border-radius:0 0 8px 8px; overflow:hidden; }
+  .drop-hero { background:#0a0a0a; padding:44px 20px; position:relative; overflow:hidden; }
+  .drop-hero-bg { position:absolute; inset:0; background:linear-gradient(135deg,transparent 40%,rgba(200,255,0,.04)),radial-gradient(ellipse at 80% 50%,rgba(200,255,0,.05) 0%,transparent 60%); }
+  .drop-season { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; color:#c8ff00; text-transform:uppercase; margin-bottom:16px; }
+  .drop-hl { font-family:'Bebas Neue',sans-serif; font-size:clamp(52px,13vw,86px); color:#f5f0e8; line-height:.9; letter-spacing:-1px; margin-bottom:2px; }
+  .drop-hl2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(52px,13vw,86px); color:transparent; -webkit-text-stroke:1px rgba(245,240,232,.2); line-height:.9; letter-spacing:-1px; margin-bottom:22px; }
+  .drop-sub { font-size:12px; color:rgba(245,240,232,.4); line-height:1.7; max-width:260px; }
+  .drop-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#ddd5c5; }
+  .drop-item { background:#f5f0e8; overflow:hidden; }
+  .drop-img { height:120px; background:linear-gradient(160deg,#1a1a1a,#0a0a0a); position:relative; display:flex; align-items:center; justify-content:center; }
+  .drop-item:nth-child(2) .drop-img { background:linear-gradient(160deg,#2a1a1a,#1a0a0a); }
+  .drop-item:nth-child(3) .drop-img { background:linear-gradient(160deg,#1a1a0a,#101005); }
+  .drop-img-label { font-family:'Bebas Neue',sans-serif; font-size:9px; letter-spacing:2px; color:rgba(255,255,255,.14); }
+  .drop-badge { position:absolute; top:7px; right:7px; background:#c8ff00; color:#0a0a0a; font-family:'Space Mono',monospace; font-size:6px; letter-spacing:1px; padding:2px 5px; text-transform:uppercase; }
+  .drop-info { padding:10px 12px; }
+  .drop-name { font-family:'Bebas Neue',sans-serif; font-size:14px; letter-spacing:1px; color:#0a0a0a; margin-bottom:2px; }
+  .drop-price { font-family:'Space Mono',monospace; font-size:9px; color:#888; }
+  .drop-cta { padding:24px 20px; text-align:center; background:#f5f0e8; }
+
+  /* ══ EMAIL 5 — LAST CHANCE ══ */
+  .e-last { background:#0a0a0a; border:1px solid #252525; border-radius:0 0 8px 8px; overflow:hidden; }
+  .last-header { padding:15px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1a1a1a; }
+  .last-alarm { background:#ff3c1f; padding:11px 20px; display:flex; justify-content:center; align-items:center; gap:9px; flex-wrap:wrap; }
+  .last-alarm-icon { font-size:16px; animation:pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.7;transform:scale(1.1)} }
+  .last-alarm-text { font-family:'Bebas Neue',sans-serif; font-size:clamp(13px,3.5vw,19px); letter-spacing:3px; color:#f5f0e8; text-align:center; }
+  .last-hero { padding:40px 20px 28px; text-align:center; position:relative; }
+  .last-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 50%,rgba(255,60,31,.07) 0%,transparent 70%); }
+  .last-eyebrow { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; color:#ff3c1f; text-transform:uppercase; margin-bottom:12px; }
+  .last-hl { font-family:'Bebas Neue',sans-serif; font-size:clamp(58px,15vw,100px); line-height:.85; color:#f5f0e8; letter-spacing:-2px; margin-bottom:22px; }
+  .last-hl .dim { color:transparent; -webkit-text-stroke:1px rgba(245,240,232,.17); }
+  .last-offer { display:inline-block; border:1px solid #ff3c1f; padding:16px 28px; margin-bottom:24px; position:relative; max-width:100%; }
+  .last-offer::before { content:'OFFER EXPIRES TONIGHT'; position:absolute; top:-8px; left:50%; transform:translateX(-50%); background:#0a0a0a; font-family:'Space Mono',monospace; font-size:7px; letter-spacing:2px; color:#ff3c1f; padding:0 7px; white-space:nowrap; }
+  .last-pct { font-family:'Bebas Neue',sans-serif; font-size:clamp(44px,11vw,72px); color:#c8ff00; line-height:1; }
+  .last-offer-text { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:1.5px; color:rgba(245,240,232,.4); text-transform:uppercase; margin-top:3px; }
+  .last-cta { text-align:center; padding:0 20px 28px; }
+  .btn-last { display:inline-block; background:#ff3c1f; color:#f5f0e8; font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:3px; padding:14px 28px; cursor:pointer; width:100%; max-width:400px; }
+  .last-deadline { margin-top:12px; font-family:'Space Mono',monospace; font-size:8px; color:#444; letter-spacing:1px; }
+  .last-repeat { padding:22px 20px; border-top:1px solid #1a1a1a; }
+  .last-repeat-title { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:3px; color:#444; text-transform:uppercase; margin-bottom:12px; text-align:center; }
+  .last-items { display:flex; gap:8px; flex-wrap:wrap; }
+  .last-item { flex:1; min-width:130px; border:1px solid #1e1e1e; padding:11px; display:flex; align-items:center; gap:9px; }
+  .last-swatch { width:32px; height:32px; flex-shrink:0; background:linear-gradient(135deg,#1a1a1a,#2e2e2e); }
+  .last-item-name { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:1px; color:#f5f0e8; margin-bottom:2px; }
+  .last-item-price { font-family:'Space Mono',monospace; font-size:8px; color:#c8ff00; }
+
+  /* ── TABLET 640+ ── */
+  @media (min-width: 640px) {
+    .nav-top { padding: 15px 28px; }
+    .nav-tabs button { font-size: 11px; padding: 11px 15px; }
+    .hero { padding: 115px 28px 44px; }
+    .showcase { padding: 44px 28px 100px; }
+    .email-meta { gap: 20px; }
+    .kpi { padding: 10px 18px; } .kpi-val { font-size: 24px; }
+    /* inner padding bump */
+    .e-header-dark, .flash-header, .last-header { padding: 16px 28px; }
+    .wel-hero, .cart-hero, .flash-hero, .drop-hero, .last-hero { padding-left: 28px; padding-right: 28px; }
+    .wel-body, .cart-product, .cart-cta, .drop-cta, .flash-cta, .last-cta, .last-repeat { padding-left: 28px; padding-right: 28px; }
+    .flash-products { padding-left: 28px; padding-right: 28px; }
+    .cart-urgency, .last-alarm { padding-left: 28px; padding-right: 28px; }
+    .e-footer { padding: 20px 28px; }
+    .last-items { flex-wrap: nowrap; }
+    .btn-flash, .btn-last { width: auto; }
+  }
+
+  /* ── DESKTOP 1024+ ── */
+  @media (min-width: 1024px) {
+    .nav-top { padding: 17px 44px; }
+    .nav-label { display: block; }
+    .nav-tabs button { font-size: 11px; padding: 12px 17px; }
+    .hero { padding: 136px 44px 56px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+    .hero-title { margin-bottom: 0; font-size: clamp(80px, 8vw, 120px); }
+    .hero-sub { text-align: right; max-width: 320px; font-size: 14px; }
+    .showcase { padding: 56px 44px 120px; }
+    .email-meta { gap: 28px; }
+    .email-number { font-size: 120px; }
+    .email-info { padding-top: 18px; }
+    .email-name { font-size: 52px; }
+    .email-desc { font-size: 14px; }
+    .kpi { padding: 12px 20px; } .kpi-val { font-size: 28px; }
+    /* full inner padding */
+    .e-header-dark, .flash-header, .last-header { padding: 20px 40px; }
+    .wel-hero, .cart-hero, .flash-hero, .drop-hero, .last-hero { padding-left: 40px; padding-right: 40px; }
+    .wel-body, .cart-product, .cart-cta, .drop-cta, .flash-cta, .last-cta, .last-repeat { padding-left: 40px; padding-right: 40px; }
+    .flash-products { padding-left: 40px; padding-right: 40px; }
+    .cart-urgency, .last-alarm { padding-left: 40px; padding-right: 40px; }
+    .e-footer { padding: 22px 40px; }
+    .wel-headline { font-size: 72px; }
+    .cart-hl, .cart-hl2 { font-size: 68px; }
+    .drop-hl, .drop-hl2 { font-size: 86px; }
+    .flash-big { font-size: 110px; }
+    .last-hl { font-size: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-top">
+    <div class="nav-logo">URBAN<span>PULSE</span></div>
+    <div class="nav-label">EMAIL PORTFOLIO</div>
+  </div>
+  <div class="nav-tabs-wrap">
+    <ul class="nav-tabs">
+      <li><button class="active" onclick="show(0)">01 Welcome</button></li>
+      <li><button onclick="show(1)">02 Cart</button></li>
+      <li><button onclick="show(2)">03 Flash Sale</button></li>
+      <li><button onclick="show(3)">04 New Drop</button></li>
+      <li><button onclick="show(4)">05 Last Chance</button></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1 class="hero-title">EMAIL<br><em>DESIGN</em><br>PORTFOLIO</h1>
+  <div class="hero-sub">
+    <strong>UrbanPulse — 5 Core Emails</strong>
+    Sistema de lifecycle emails diseñado para convertir, recuperar carritos y construir identidad de marca en cada touchpoint.
+  </div>
+</div>
+
+<!-- SHOWCASE -->
+<div class="showcase">
+
+  <!-- 01 WELCOME -->
+  <div class="email-section visible" id="sec-0">
+    <div class="email-meta">
+      <div class="email-number">01</div>
+      <div class="email-info">
+        <div class="email-tag">Trigger: First Purchase / Sign Up</div>
+        <div class="email-name">WELCOME EMAIL</div>
+        <div class="email-desc">Primer impacto. Convierte al nuevo suscriptor en comprador con un descuento de bienvenida y mensaje de marca fuerte. Objetivo: conversión inmediata.</div>
+        <div class="email-kpi">
+          <div class="kpi"><div class="kpi-val">15%</div><div class="kpi-label">Discount</div></div>
+          <div class="kpi"><div class="kpi-val">~45%</div><div class="kpi-label">Open Rate</div></div>
+          <div class="kpi"><div class="kpi-val">24H</div><div class="kpi-label">Send Window</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="email-frame-wrap">
+      <div class="email-browser-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="browser-url">📧 Welcome to UrbanPulse — Your 15% is waiting</div>
+      </div>
+      <div class="e-welcome">
+        <div class="e-header-dark">
+          <div class="e-logo">URBAN<span>PULSE</span></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:#444;letter-spacing:1px;">UNSUBSCRIBE</span>
+        </div>
+        <div class="wel-hero">
+          <div class="wel-eyebrow">You're in. Now let's shop.</div>
+          <div class="wel-headline">WELCOME TO<br>URBANPULSE</div>
+          <div class="wel-sub">The drop you've been waiting for starts here. As a welcome gift — here's your first move.</div>
+          <span class="wel-code-label">USE CODE AT CHECKOUT</span>
+          <div class="wel-code">PULSE15</div><br><br>
+          <a href="#" class="btn-red">SHOP NOW</a>
+        </div>
+        <div class="wel-body">
+          <p>Free shipping on orders over $80 · New drops every Friday · Exclusive member access</p>
+          <div class="wel-cats">
+            <div class="wel-cat">TOPS</div>
+            <div class="wel-cat">BOTTOMS</div>
+            <div class="wel-cat">ACCESSORIES</div>
+          </div>
+        </div>
+        <div class="e-footer" style="background:#0a0a0a;color:#444;">
+          © 2025 URBANPULSE · UNSUBSCRIBE · PRIVACY POLICY<br>123 Street, New York, NY 10001
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 ABANDONED CART -->
+  <div class="email-section" id="sec-1">
+    <div class="email-meta">
+      <div class="email-number">02</div>
+      <div class="email-info">
+        <div class="email-tag" style="color:#c8ff00;">★ HIGHEST PRIORITY — Recruiters focus here</div>
+        <div class="email-name">ABANDONED CART</div>
+        <div class="email-desc">El email más importante del sistema. Recupera la venta perdida mostrando el producto exacto que el usuario dejó, con urgencia clara y fricción mínima para completar la compra.</div>
+        <div class="email-kpi">
+          <div class="kpi"><div class="kpi-val">~15%</div><div class="kpi-label">Recovery</div></div>
+          <div class="kpi"><div class="kpi-val">$$$</div><div class="kpi-label">ROI</div></div>
+          <div class="kpi"><div class="kpi-val">1–3H</div><div class="kpi-label">After Abandon</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="email-frame-wrap">
+      <div class="email-browser-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="browser-url">📧 You left something behind, [Name]</div>
+      </div>
+      <div class="e-cart">
+        <div class="e-header-dark">
+          <div class="e-logo">URBAN<span>PULSE</span></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:#444;letter-spacing:1px;">VIEW ONLINE</span>
+        </div>
+        <div class="cart-hero">
+          <div class="cart-eyebrow">Your cart is getting cold</div>
+          <div class="cart-hl">YOU LEFT</div>
+          <div class="cart-hl2">SOMETHING BEHIND.</div>
+          <div class="cart-sub">Come back and finish what you started. Your item is still here — but not for long.</div>
+        </div>
+        <div class="cart-product">
+          <div class="cart-product-inner">
+            <div class="cart-img">
+              <svg viewBox="0 0 40 40" fill="none"><rect x="8" y="4" width="24" height="32" rx="1" stroke="white" stroke-width="1.5"/><path d="M14 4v4M26 4v4" stroke="white" stroke-width="1.5"/><line x1="12" y1="16" x2="28" y2="16" stroke="white" stroke-width="1"/><line x1="12" y1="20" x2="24" y2="20" stroke="white" stroke-width="1"/></svg>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div class="cart-pname">OVERSIZED BOMBER JACKET</div>
+              <div class="cart-pmeta">SIZE: M · COLOR: WASHED BLACK</div>
+              <div class="cart-pprice">$148</div>
+            </div>
+          </div>
+        </div>
+        <div class="cart-urgency">⚡ ONLY 3 LEFT IN YOUR SIZE — STOCK MOVES FAST</div>
+        <div class="cart-cta">
+          <a href="#" class="btn-red">COMPLETE YOUR ORDER →</a>
+          <p>Need help? Reply to this email anytime.</p>
+        </div>
+        <div class="e-footer" style="background:#0a0a0a;color:#444;">
+          © 2025 URBANPULSE · You're receiving this because you left items in your cart<br>UNSUBSCRIBE · PRIVACY
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 FLASH SALE -->
+  <div class="email-section" id="sec-2">
+    <div class="email-meta">
+      <div class="email-number">03</div>
+      <div class="email-info">
+        <div class="email-tag">Trigger: Campaign / Promo Event</div>
+        <div class="email-name">FLASH SALE</div>
+        <div class="email-desc">Urgencia máxima. Ticker animado, countdown en vivo y descuentos de impacto. El objetivo es que el usuario sienta que no puede esperar.</div>
+        <div class="email-kpi">
+          <div class="kpi"><div class="kpi-val">30–50%</div><div class="kpi-label">Discount</div></div>
+          <div class="kpi"><div class="kpi-val">48H</div><div class="kpi-label">Window</div></div>
+          <div class="kpi"><div class="kpi-val">HIGH</div><div class="kpi-label">Urgency</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="email-frame-wrap">
+      <div class="email-browser-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="browser-url">📧 ⚡ 48H ONLY — Up to 50% off. Timer's running.</div>
+      </div>
+      <div class="e-flash">
+        <div class="flash-ticker">
+          <span class="flash-ticker-inner">FLASH SALE · 48 HOURS ONLY · UP TO 50% OFF · LIMITED STOCK · FREE SHIPPING OVER $80 · FLASH SALE · 48 HOURS ONLY · UP TO 50% OFF · LIMITED STOCK · FREE SHIPPING OVER $80 ·&nbsp;</span>
+        </div>
+        <div class="flash-header">
+          <div class="e-logo">URBAN<span>PULSE</span></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:#555;letter-spacing:1px;">VIEW IN BROWSER</span>
+        </div>
+        <div class="flash-hero">
+          <div class="flash-eyebrow">EXCLUSIVE MEMBERS SALE</div>
+          <div class="flash-big"><span class="red">48H</span><br><span class="lime">ONLY</span></div>
+          <div class="flash-pill">
+            <span class="flash-pill-big">UP TO 50%</span>
+            <span class="flash-pill-small">OFF SELECTED<br>STYLES</span>
+          </div>
+          <div class="countdown">
+            <div class="cd-unit"><span class="cd-val" id="cd-h">47</span><span class="cd-label">HOURS</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><span class="cd-val" id="cd-m">59</span><span class="cd-label">MINS</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><span class="cd-val" id="cd-s">59</span><span class="cd-label">SECS</span></div>
+          </div>
+        </div>
+        <div class="flash-products">
+          <div class="flash-prod"><div class="flash-prod-img"><span>PRODUCT</span></div><div class="flash-prod-name">UTILITY VEST</div><div class="flash-prices"><span class="p-old">$120</span><span class="p-new">$72</span></div></div>
+          <div class="flash-prod"><div class="flash-prod-img"><span>PRODUCT</span></div><div class="flash-prod-name">TRACK PANTS</div><div class="flash-prices"><span class="p-old">$95</span><span class="p-new">$57</span></div></div>
+          <div class="flash-prod"><div class="flash-prod-img"><span>PRODUCT</span></div><div class="flash-prod-name">CREW FLEECE</div><div class="flash-prices"><span class="p-old">$85</span><span class="p-new">$42</span></div></div>
+        </div>
+        <div class="flash-cta"><div class="btn-flash">SHOP THE SALE NOW</div></div>
+        <div class="e-footer" style="border-top:1px solid #1a1a1a;color:#333;">
+          © 2025 URBANPULSE · Sale ends in 48 hours. No extensions.<br>UNSUBSCRIBE · PRIVACY
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 NEW DROP -->
+  <div class="email-section" id="sec-3">
+    <div class="email-meta">
+      <div class="email-number">04</div>
+      <div class="email-info">
+        <div class="email-tag">Trigger: New Collection Launch</div>
+        <div class="email-name">NEW DROP</div>
+        <div class="email-desc">Branding + venta. Editorial confidence, grid de producto limpio y CTA directo. Construye hype y mueve stock desde el primer día.</div>
+        <div class="email-kpi">
+          <div class="kpi"><div class="kpi-val">SS25</div><div class="kpi-label">Season</div></div>
+          <div class="kpi"><div class="kpi-val">3</div><div class="kpi-label">Hero Products</div></div>
+          <div class="kpi"><div class="kpi-val">BRAND</div><div class="kpi-label">Focus</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="email-frame-wrap">
+      <div class="email-browser-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="browser-url">📧 New Collection — UrbanPulse SS25 has dropped.</div>
+      </div>
+      <div class="e-drop">
+        <div class="e-header-dark">
+          <div class="e-logo">URBAN<span>PULSE</span></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:#444;letter-spacing:1px;">NEW ARRIVALS</span>
+        </div>
+        <div class="drop-hero">
+          <div class="drop-hero-bg"></div>
+          <div class="drop-season">Spring / Summer 2025 — Collection 04</div>
+          <div class="drop-hl">NEW</div>
+          <div class="drop-hl2">COLLECTION</div>
+          <div class="drop-sub">The streets don't wait. Neither should you. Explore our latest drop before it sells out.</div>
+        </div>
+        <div class="drop-grid">
+          <div class="drop-item"><div class="drop-img"><span class="drop-img-label">PRODUCT</span><div class="drop-badge">NEW</div></div><div class="drop-info"><div class="drop-name">SHADOW HOODIE</div><div class="drop-price">$128</div></div></div>
+          <div class="drop-item"><div class="drop-img"><span class="drop-img-label">PRODUCT</span><div class="drop-badge">NEW</div></div><div class="drop-info"><div class="drop-name">CARGO SHORTS</div><div class="drop-price">$89</div></div></div>
+          <div class="drop-item"><div class="drop-img"><span class="drop-img-label">PRODUCT</span><div class="drop-badge">NEW</div></div><div class="drop-info"><div class="drop-name">MESH L/S</div><div class="drop-price">$72</div></div></div>
+        </div>
+        <div class="drop-cta"><a href="#" class="btn-dark">EXPLORE THE DROP</a></div>
+        <div class="e-footer" style="background:#0a0a0a;color:#444;">
+          © 2025 URBANPULSE · UNSUBSCRIBE · PRIVACY POLICY
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 LAST CHANCE -->
+  <div class="email-section" id="sec-4">
+    <div class="email-meta">
+      <div class="email-number">05</div>
+      <div class="email-info">
+        <div class="email-tag">Trigger: Campaign End / Expiry</div>
+        <div class="email-name">LAST CHANCE</div>
+        <div class="email-desc">FOMO extremo. Alarma visual, repetición de oferta, CTA imposible de ignorar. Una última oportunidad para convertir antes de que todo desaparezca.</div>
+        <div class="email-kpi">
+          <div class="kpi"><div class="kpi-val">TONIGHT</div><div class="kpi-label">Deadline</div></div>
+          <div class="kpi"><div class="kpi-val">FOMO</div><div class="kpi-label">Trigger</div></div>
+          <div class="kpi"><div class="kpi-val">MAX</div><div class="kpi-label">Urgency</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="email-frame-wrap">
+      <div class="email-browser-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="browser-url">📧 🔴 Last hours. After this — it's gone.</div>
+      </div>
+      <div class="e-last">
+        <div class="last-header">
+          <div class="e-logo">URBAN<span>PULSE</span></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:#444;letter-spacing:1px;">VIEW IN BROWSER</span>
+        </div>
+        <div class="last-alarm">
+          <span class="last-alarm-icon">🔴</span>
+          <span class="last-alarm-text">FINAL WARNING — OFFER ENDS AT MIDNIGHT</span>
+          <span class="last-alarm-icon">🔴</span>
+        </div>
+        <div class="last-hero">
+          <div class="last-eyebrow">This is your last chance</div>
+          <div class="last-hl">LAST<br><span class="dim">HOURS.</span></div>
+          <div class="last-offer">
+            <div class="last-pct">40% OFF</div>
+            <div class="last-offer-text">EVERYTHING · USE CODE FINAL40</div>
+          </div>
+        </div>
+        <div class="last-cta">
+          <div class="btn-last">CLAIM YOUR 40% NOW →</div>
+          <div class="last-deadline">NO EXTENSIONS. NO EXCEPTIONS. MIDNIGHT TONIGHT.</div>
+        </div>
+        <div class="last-repeat">
+          <div class="last-repeat-title">Still in your cart</div>
+          <div class="last-items">
+            <div class="last-item">
+              <div class="last-swatch"></div>
+              <div><div class="last-item-name">BOMBER JACKET</div><div class="last-item-price">$148 → $88 with FINAL40</div></div>
+            </div>
+            <div class="last-item">
+              <div class="last-swatch" style="background:linear-gradient(135deg,#2a1a0a,#1a0a00)"></div>
+              <div><div class="last-item-name">TRACK PANTS</div><div class="last-item-price">$95 → $57 with FINAL40</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="e-footer" style="border-top:1px solid #1a1a1a;color:#333;">
+          © 2025 URBANPULSE · This offer expires at 11:59 PM EST<br>UNSUBSCRIBE · PRIVACY
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /showcase -->
+<script>
+  function show(idx) {
+    document.querySelectorAll('.email-section').forEach((s,i) => s.classList.toggle('visible', i===idx));
+    document.querySelectorAll('.nav-tabs button').forEach((b,i) => b.classList.toggle('active', i===idx));
+    document.querySelectorAll('.nav-tabs button')[idx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  }
+  // Live countdown
+  let total = 47*3600 + 59*60 + 59;
+  setInterval(() => {
+    total = Math.max(0, total-1);
+    const p = n => String(n).padStart(2,'0');
+    document.getElementById('cd-h').textContent = p(Math.floor(total/3600));
+    document.getElementById('cd-m').textContent = p(Math.floor((total%3600)/60));
+    document.getElementById('cd-s').textContent = p(total%60);
+  }, 1000);
+</script>
+</body>
+</html>
