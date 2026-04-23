@@ -16,3 +16,5 @@ This project simulates real-world email marketing campaigns for a DTC fashion br
 ### Tools
 - Figma (design system)
 - HTML (email-compatible)
+
+- DEMO: https://matiasnoguera.github.io/URBANPULSE_DESIGNEMAIL/
